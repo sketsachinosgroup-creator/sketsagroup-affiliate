@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role and contact information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["client", "admin"] },
+        "companyName": { "type": "string" },
+        "name": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "role", "companyName", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Order for website, legalitas, or social media service",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "clientEmail": { "type": "string", "format": "email" },
+        "serviceType": { "type": "string", "enum": ["website", "legalitas", "sosmed"] },
+        "packageName": { "type": "string" },
+        "price": { "type": "number" },
+        "uniqueDigit": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["UNPAID", "PAID", "PROCESSING", "DEVELOPMENT", "COMPLETED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "paymentMethod": { "type": "string" },
+        "businessName": { "type": "string" },
+        "addressOrDomain": { "type": "string" },
+        "description": { "type": "string" },
+        "brief": { "type": "object" },
+        "milestones": { "type": "array" }
+      },
+      "required": ["id", "userId", "clientEmail", "serviceType", "packageName", "price", "uniqueDigit", "totalPrice", "status", "createdAt", "paymentMethod", "businessName", "addressOrDomain", "description", "milestones"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents where document ID is the user UID"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Orders in the system"
+    }
+  }
+}
